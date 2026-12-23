@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: bid-postgres
+    environment:
+      POSTGRES_USER: bid
+      POSTGRES_PASSWORD: bid_dev_password
+      POSTGRES_DB: bid_copilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bid -d bid_copilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  onlyoffice:
+    image: onlyoffice/documentserver:10.0
+    container_name: bid-onlyoffice
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: "change_me_in_env"
+    ports:
+      - "8080:80"
+    volumes:
+      - ./fonts:/usr/share/fonts/custom:ro
+
+volumes:
+  pgdata:

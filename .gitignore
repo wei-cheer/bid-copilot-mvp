@@ -1,0 +1,24 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Vue
+node_modules/
+dist/
+*.local
+
+# Bid files & Runtime artifacts
+data/
+storage/
+*.docx
+*.pdf

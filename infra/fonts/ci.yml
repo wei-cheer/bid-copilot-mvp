@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  baseline-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check baseline files exist
+        run: |
+          test -f README.md
+          test -f .gitignore
+          test -f .editorconfig
+          test -f docs/prd-mvp-v0.2.md
+          test -f infra/docker-compose.yml
